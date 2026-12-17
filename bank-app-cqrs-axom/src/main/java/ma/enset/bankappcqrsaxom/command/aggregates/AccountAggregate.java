@@ -61,7 +61,7 @@ public class AccountAggregate {
             throw new RuntimeException("Account is not activated");
         if(this.balance < command.getAmount())
             throw new RuntimeException("Insufficient balance");
-        AggregateLifecycle.apply(new AccountCreditedEvent(
+        AggregateLifecycle.apply(new AccountDebitedEvent(
                 command.getId(),
                 command.getAmount(),
                 command.getCurrency()
