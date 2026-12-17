@@ -11,5 +11,4 @@ public class AddAccountCommand {
     private String id;
     private double initialBalance;
     private String currency;
-    private AccountStatus accountStatus;
 }
