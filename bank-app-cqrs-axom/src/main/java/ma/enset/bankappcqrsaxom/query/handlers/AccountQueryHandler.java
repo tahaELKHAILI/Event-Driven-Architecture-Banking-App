@@ -1,6 +1,9 @@
 package ma.enset.bankappcqrsaxom.query.handlers;
 
+import ma.enset.bankappcqrsaxom.query.dtos.AccountStatementResponseDto;
+import ma.enset.bankappcqrsaxom.query.entities.AccountOperation;
 import ma.enset.bankappcqrsaxom.query.entities.BankAccount;
+import ma.enset.bankappcqrsaxom.query.queries.GetAccountStatement;
 import ma.enset.bankappcqrsaxom.query.queries.GetAllAccountsQuery;
 import ma.enset.bankappcqrsaxom.query.repository.AccountRepository;
 import ma.enset.bankappcqrsaxom.query.repository.OperationRepository;
@@ -20,7 +23,14 @@ public class AccountQueryHandler {
     }
 
     @QueryHandler
-    public List<BankAccount> on(GetAllAccountsQuery querry){
+    public List<BankAccount> on(GetAllAccountsQuery query){
         return accountRepository.findAll();
+    }
+
+    @QueryHandler
+    public AccountStatementResponseDto on(GetAccountStatement query){
+        BankAccount account = accountRepository.findById(query.getAccountId()).get();
+        List<AccountOperation> operations = operationRepository.findByAccountId(query.getAccountId());
+        return new AccountStatementResponseDto(account, operations);
     }
 }
