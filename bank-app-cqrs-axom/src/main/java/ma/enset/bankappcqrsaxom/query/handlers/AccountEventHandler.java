@@ -12,6 +12,7 @@ import ma.enset.bankappcqrsaxom.query.repository.AccountRepository;
 import ma.enset.bankappcqrsaxom.query.repository.OperationRepository;
 import org.axonframework.eventhandling.EventHandler;
 import org.axonframework.eventhandling.EventMessage;
+import org.axonframework.queryhandling.QueryUpdateEmitter;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,10 +22,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class AccountEventHandler {
     private AccountRepository accountRepository;
     private OperationRepository operationRepository;
+    private QueryUpdateEmitter queryUpdateEmitter;
 
-    public AccountEventHandler(AccountRepository accountRepository, OperationRepository operationRepository){
+    public AccountEventHandler(AccountRepository accountRepository, OperationRepository operationRepository, QueryUpdateEmitter queryUpdateEmitter){
         this.accountRepository = accountRepository;
         this.operationRepository = operationRepository;
+        this.queryUpdateEmitter = queryUpdateEmitter;
     }
 
     @EventHandler
@@ -63,6 +66,7 @@ public class AccountEventHandler {
 
         accountRepository.save(bankAccount);
         operationRepository.save(accountOperation);
+        queryUpdateEmitter.emit(e -> true, accountOperation);
     }
 
     @EventHandler
@@ -80,5 +84,6 @@ public class AccountEventHandler {
 
         accountRepository.save(bankAccount);
         operationRepository.save(accountOperation);
+        queryUpdateEmitter.emit(e -> true, accountOperation);
     }
 }

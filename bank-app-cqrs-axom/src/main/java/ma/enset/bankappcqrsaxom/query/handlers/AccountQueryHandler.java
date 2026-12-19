@@ -5,6 +5,7 @@ import ma.enset.bankappcqrsaxom.query.entities.AccountOperation;
 import ma.enset.bankappcqrsaxom.query.entities.BankAccount;
 import ma.enset.bankappcqrsaxom.query.queries.GetAccountStatement;
 import ma.enset.bankappcqrsaxom.query.queries.GetAllAccountsQuery;
+import ma.enset.bankappcqrsaxom.query.queries.WatchEventQuery;
 import ma.enset.bankappcqrsaxom.query.repository.AccountRepository;
 import ma.enset.bankappcqrsaxom.query.repository.OperationRepository;
 import org.axonframework.queryhandling.QueryHandler;
@@ -32,5 +33,10 @@ public class AccountQueryHandler {
         BankAccount account = accountRepository.findById(query.getAccountId()).get();
         List<AccountOperation> operations = operationRepository.findByAccountId(query.getAccountId());
         return new AccountStatementResponseDto(account, operations);
+    }
+
+    @QueryHandler
+    public AccountOperation on(WatchEventQuery query){
+        return AccountOperation.builder().build();
     }
 }
